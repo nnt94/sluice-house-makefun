@@ -1,0 +1,13 @@
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #07141c;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#stage { width: min(100vw, calc(100vh * 16 / 9)); }
+canvas {
+  display: block; width: 100%; height: auto;
+  border-radius: 6px; outline: none; cursor: pointer;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+}
+canvas:focus-visible { box-shadow: 0 0 0 3px #ffd166, 0 18px 60px rgba(0,0,0,.65); }
