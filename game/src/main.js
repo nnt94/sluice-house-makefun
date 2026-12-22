@@ -147,16 +147,16 @@
     { id: 'wrench', x: 140, y: 336, w: 70, h: 40, label: 'wrench' },
     { id: 'logbook', x: 228, y: 330, w: 62, h: 48, label: 'logbook' },
     { id: 'cat', x: 1040, y: 78, w: 110, h: 52, label: 'cat on beam' },
-    { id: 'window', x: 370, y: 86, w: 120, h: 84, label: 'rain window' },
+    { id: 'window', x: 726, y: 84, w: 104, h: 72, label: 'rain window' },
     { id: 'pipe', x: 990, y: 120, w: 44, h: 250, label: 'dripping pipe' },
     { id: 'door', x: 1062, y: 132, w: 178, h: 282, label: 'stair door' },
     ...WHEELS.map((w) => ({ id: 'wheel-' + w.id, x: w.cx - w.r, y: w.cy - w.r, w: w.r * 2, h: w.r * 2, label: w.label + ' wheel' })),
     ...CH.map((c, i) => ({ id: 'chamber-' + i, x: c.x, y: c.y, w: c.w, h: c.h, label: D.chambers[i].name })),
     { id: 'sandbags', x: 356, y: 356, w: 130, h: 52, label: 'sandbags' },
     { id: 'lantern', x: 520, y: 330, w: 54, h: 76, label: 'lantern' },
-    { id: 'bell', x: 640, y: 96, w: 60, h: 70, label: 'warning bell' },
-    { id: 'rope', x: 760, y: 344, w: 90, h: 56, label: 'rope coil' },
-    { id: 'bucket', x: 880, y: 350, w: 64, h: 56, label: 'silt bucket' },
+    { id: 'bell', x: 352, y: 82, w: 56, h: 64, label: 'warning bell' },
+    { id: 'rope', x: 724, y: 344, w: 76, h: 56, label: 'rope coil' },
+    { id: 'bucket', x: 838, y: 350, w: 56, h: 56, label: 'silt bucket' },
   ];
   const FLAVOR = {
     gauge: () => `TIDE GAUGE: pressure ${Math.round(pressure() * 100)}%, ${drainedCount()}/4 chambers drained. Needle ${pressure() > 0.5 ? 'deep in the red' : pressure() > 0 ? 'falling toward green' : 'resting on green — door free!'}`,
@@ -224,6 +224,7 @@
   }
   function wrap(s, x, y, maxW, lh, size = 15, col = '#eaf6ff') {
     ctx.font = `600 ${size}px system-ui, Segoe UI, sans-serif`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     const words = s.split(/\s+/); let line = '', yy = y;
     for (const wd of words) {
       const t = line ? line + ' ' + wd : wd;
@@ -301,7 +302,7 @@
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     for (let k = 0; k < 14; k++) {
       const fx = c.x + 16 + ((k * 67 + i * 31) % (c.w - 32));
-      ctx.beginPath(); ctx.ellipse(fx, wy + Math.sin(now / 420 + fx / 38) * 4 - 2, 7, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(fx, wy + Math.sin(now / 420 + fx / 38) * 4 - 2, 4.5, 2, 0, 0, Math.PI * 2); ctx.fill();
     }
     if (lvl > 0.15) for (let k = 0; k < 8; k++) {
       const bx = c.x + 24 + ((k * 53 + i * 17) % (c.w - 48));
@@ -349,10 +350,10 @@
     // drained pips
     for (let i = 0; i < 4; i++) {
       ctx.fillStyle = S.drained[i] ? '#3ecf8e' : '#33586b';
-      ctx.beginPath(); ctx.arc(430 + i * 30, 84, 10, 0, Math.PI * 2); ctx.fill();
-      text(String(i + 1), 430 + i * 30, 85, 12, '#06222e', 'center', '900');
+      ctx.beginPath(); ctx.arc(512 + i * 28, 84, 10, 0, Math.PI * 2); ctx.fill();
+      text(String(i + 1), 512 + i * 28, 85, 12, '#06222e', 'center', '900');
     }
-    text(`CHAMBERS DRAINED ${drainedCount()}/4`, 560, 84, 15, '#bfe3f5', 'left', '800');
+    text(`DRAINED ${drainedCount()}/4`, 632, 84, 15, '#bfe3f5', 'left', '800');
 
     // gauge
     const gx = 127, gy = 179;
@@ -370,7 +371,7 @@
     ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 6; ctx.beginPath();
     ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.cos(na) * 56, gy + Math.sin(na) * 56); ctx.stroke();
     ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(gx, gy, 9, 0, Math.PI * 2); ctx.fill();
-    text('TIDE GAUGE', gx, gy + 42, 14, '#5a4632', 'center', '900');
+    text('TIDE GAUGE', gx, gy + 40, 12, '#5a4632', 'center', '900');
     text(`${Math.round(pressure() * 100)}% pressure`, gx, gy + 92, 15, '#ffd166', 'center', '800');
 
     // chart
@@ -393,26 +394,26 @@
     text('☕', 322, 340, 26, '#fff', 'center');
 
     // window, bell, props
-    ctx.fillStyle = '#1c4258'; rr(370, 86, 120, 84, 8); ctx.fill();
+    ctx.fillStyle = '#1c4258'; rr(726, 84, 104, 72, 8); ctx.fill();
     ctx.strokeStyle = '#7fb6cf'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(430, 86); ctx.lineTo(430, 170); ctx.moveTo(370, 128); ctx.lineTo(490, 128); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(778, 84); ctx.lineTo(778, 156); ctx.moveTo(726, 120); ctx.lineTo(830, 120); ctx.stroke();
     ctx.strokeStyle = 'rgba(190,230,255,0.7)'; ctx.lineWidth = 2;
     for (let k = 0; k < 9; k++) {
-      const rx = 382 + k * 13, ry = 92 + ((now / 6 + k * 29) % 70);
+      const rx = 736 + k * 11, ry = 90 + ((now / 6 + k * 29) % 58);
       ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 12); ctx.stroke();
     }
-    text('🔔', 670, 124, 42, '#fff', 'center'); text('BELL', 670, 156, 12, '#9fc6da', 'center', '800');
+    text('🔔', 380, 112, 40, '#fff', 'center'); 
     text('🏮', 547, 362, 42, '#fff', 'center');
     ctx.fillStyle = '#6b5a43';
     for (let k = 0; k < 4; k++) { rr(362 + (k % 2) * 62, 380 - Math.floor(k / 2) * 24, 58, 22, 10); ctx.fill(); }
-    text('SANDBAGS', 421, 416, 11, '#cbb894', 'center', '800');
+    
     ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = 7;
-    ctx.beginPath(); ctx.arc(805, 372, 26, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(805, 372, 15, 0, Math.PI * 2); ctx.stroke();
-    text('ROPE', 805, 412, 11, '#cbb894', 'center', '800');
+    ctx.beginPath(); ctx.arc(762, 372, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(762, 372, 15, 0, Math.PI * 2); ctx.stroke();
+    text('ROPE', 762, 412, 11, '#cbb894', 'center', '800');
     ctx.fillStyle = '#5c6b72'; ctx.beginPath();
-    ctx.moveTo(884, 356); ctx.lineTo(940, 356); ctx.lineTo(932, 404); ctx.lineTo(892, 404); ctx.closePath(); ctx.fill();
-    text('SILT', 912, 380, 13, '#eaf6ff', 'center', '800');
+    ctx.moveTo(842, 356); ctx.lineTo(890, 356); ctx.lineTo(884, 404); ctx.lineTo(848, 404); ctx.closePath(); ctx.fill();
+    text('SILT', 866, 380, 13, '#eaf6ff', 'center', '800');
 
     // pipe + drips
     ctx.fillStyle = '#3d6a80'; ctx.fillRect(1002, 96, 22, 316);
@@ -434,7 +435,7 @@
       text('☀', dx + dw / 2, dy + 62, 54, '#fff', 'center');
       ctx.fillStyle = '#7a5c3e';
       for (let k = 0; k < 6; k++) ctx.fillRect(dx + 18 + k * 4, dy + dh - 30 - k * 30, dw - 36 - k * 8, 14);
-      text('MORNING!', dx + dw / 2, dy + 118, 22, '#5a4632', 'center', '900');
+      text('MORNING!', dx + dw / 2, dy + 118, 20, '#5a4632', 'center', '900');
     } else {
       ctx.fillStyle = drainedCount() === 4 ? '#2e6b52' : '#274b5c';
       rr(dx, dy, dw, dh, 10); ctx.fill();
@@ -446,12 +447,12 @@
       text('STAIRS ↑', dx + dw / 2, dy + 122, 24, '#ffffff', 'center', '900');
       text(drainedCount() === 4 ? 'PRESSURE GONE —' : `PRESSURE ${Math.round(pressure() * 100)}%`, dx + dw / 2, dy + 152, 16, '#ffd166', 'center', '800');
       text(drainedCount() === 4 ? 'use brass key!' : 'door pinned shut', dx + dw / 2, dy + 176, 15, '#eaf6ff', 'center', '700');
-      text('🗝', dx + dw - 34, dy + dh / 2 + 30, 34, '#ffd166', 'center');
+      text('🗝', dx + 34, dy + dh - 64, 32, '#ffd166', 'center');
       // water weeping under door
       ctx.fillStyle = 'rgba(64,180,220,0.8)';
       ctx.fillRect(dx + 6, dy + dh - 6 - pressure() * 26, dw - 12, 6 + pressure() * 26);
     }
-    text('STAIR DOOR', dx + dw / 2, dy + dh + 16, 14, '#9fc6da', 'center', '800');
+    
 
     WHEELS.forEach((w) => drawWheel(w, now));
     CH.forEach((_, i) => drawChamber(i, now));
@@ -476,7 +477,7 @@
     ctx.fillStyle = S.won ? '#14532d' : '#12303f'; rr(20, 640, 880, 72, 10); ctx.fill();
     ctx.strokeStyle = S.won ? '#3ecf8e' : '#2e5a72'; ctx.lineWidth = 2; ctx.stroke();
     wrap(S.message, 36, 656, 850, 20, 15, '#eaf6ff');
-    text('INVENTORY (1–6 select)', 1032, 648, 12, '#9fc6da', 'center', '800');
+    if (!S.selected) text('INVENTORY (1–6 select)', 1092, 646, 12, '#9fc6da', 'center', '800');
     for (let i = 0; i < 6; i++) {
       const x = 918 + i * 59, id = S.inv[i];
       ctx.fillStyle = id && S.selected === id ? '#5a4a16' : '#17384a';
@@ -486,7 +487,7 @@
       text(String(i + 1), x + 10, 668, 11, '#9fc6da', 'center', '800');
       if (id) text(ITEMS[id].icon, x + 26, 688, 28, '#fff', 'center');
     }
-    if (S.selected) text(ITEMS[S.selected].name + ' selected', 1092, 706, 12, '#ffd166', 'center', '700');
+    if (S.selected) text(ITEMS[S.selected].name + ' selected', 1092, 640, 12, '#ffd166', 'center', '700');
     text('H hint · R reset · M sound · Tab+Enter keyboard', 36, 706, 12, '#7fa8bc', 'left', '700');
 
     if (S.won) {

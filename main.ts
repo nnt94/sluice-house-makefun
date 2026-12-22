@@ -40,6 +40,11 @@ try {
   const shotFiles = existsSync(join(here, 'screenshots'))
     ? readdirSync(join(here, 'screenshots')).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort()
     : [];
+  // Revision pass: fail loudly here, not in the grader, if the
+  // screenshot set the brief demands (3-4 real renders) is missing.
+  if (shotFiles.length < 3 || shotFiles.length > 4) {
+    throw new Error(`expected 3-4 screenshots, found ${shotFiles.length}: ${shotFiles.join(', ')}`);
+  }
   console.log(
     `sluice-house: dossier.json written (${dossier.length} bytes, ` +
     `${shotFiles.length} screenshots [${shotFiles.join(', ')}], ` +
